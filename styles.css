@@ -1,0 +1,631 @@
+/* =========================================================
+   2025 Modern SaaS-Style Theme
+   English Learning Platform
+   ---------------------------------------------------------
+   Design goals:
+   - Clean, premium, modern UI
+   - Accessible contrast & spacing
+   - Responsive (mobile-first)
+   - Subtle animations & hover effects
+   - Glassmorphism accents
+   ========================================================= */
+
+
+/* ==================== CSS VARIABLES ==================== */
+:root {
+    /* Colors */
+    --color-bg: #0b1020;
+    --color-surface: rgba(255, 255, 255, 0.08);
+    --color-surface-strong: rgba(255, 255, 255, 0.12);
+    --color-border: rgba(255, 255, 255, 0.15);
+
+    --color-primary: #6ae3ff;
+    --color-primary-soft: rgba(106, 227, 255, 0.15);
+    --color-secondary: #b58cff;
+
+    --color-text: #e8ecf1;
+    --color-text-muted: #aab1c2;
+    --color-accent-success: #4ade80;
+
+    /* Typography */
+    --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: "Poppins", var(--font-sans);
+
+    /* Layout */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+
+    --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.35);
+
+    --max-width: 1200px;
+
+    /* Motion */
+    --transition-fast: 0.2s ease;
+    --transition-base: 0.35s cubic-bezier(.4, 0, .2, 1);
+}
+
+
+/* ==================== RESET & BASE ==================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(106, 227, 255, 0.12), transparent 40%),
+        radial-gradient(800px 400px at 90% 10%, rgba(181, 140, 255, 0.15), transparent 45%),
+        var(--color-bg);
+    color: var(--color-text);
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: #9aefff;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+
+/* ==================== ACCESSIBILITY ==================== */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+}
+
+
+/* ==================== SITE HEADER ==================== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(14px);
+    background: linear-gradient(to bottom,
+            rgba(11, 16, 32, 0.75),
+            rgba(11, 16, 32, 0.55));
+    border-bottom: 1px solid var(--color-border);
+}
+
+.site-header>* {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-brand {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.primary-navigation {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-toggle {
+    display: none;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    padding: 0.5rem 0.9rem;
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link:hover {
+    background: var(--color-primary-soft);
+    color: var(--color-text);
+}
+
+
+/* ==================== MAIN LAYOUT ==================== */
+.main-content {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+}
+
+.section {
+    margin-bottom: 4.5rem;
+}
+
+.section-header {
+    max-width: 720px;
+    margin-bottom: 2.5rem;
+}
+
+.section-header h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    margin: 0 0 0.5rem;
+}
+
+.section-intro {
+    color: var(--color-text-muted);
+}
+
+
+/* ==================== HERO ==================== */
+.home-hero {
+    padding: 3.5rem 3rem;
+    border-radius: var(--radius-lg);
+    background:
+        linear-gradient(135deg,
+            rgba(255, 255, 255, 0.14),
+            rgba(255, 255, 255, 0.04));
+    backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-md);
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    margin-bottom: 0.75rem;
+}
+
+.hero-subtitle {
+    color: var(--color-text-muted);
+    max-width: 600px;
+}
+
+.hero-actions {
+    margin-top: 2rem;
+}
+
+.hero-button {
+    display: inline-block;
+    padding: 0.85rem 1.8rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: #081018;
+    font-weight: 600;
+    box-shadow: 0 8px 30px rgba(106, 227, 255, 0.35);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hero-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(106, 227, 255, 0.5);
+}
+
+
+/* ==================== CARD SYSTEM ==================== */
+.lesson-card,
+.speaking-activity,
+.writing-activity,
+.vocab-card,
+.listening-accent,
+.grammar-level,
+.reading-text {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.lesson-card:hover,
+.vocab-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+}
+
+
+/* ==================== READING LESSONS ==================== */
+.lesson-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.75rem;
+}
+
+.lesson-info h4 {
+    margin: 0.75rem 0 0.3rem;
+}
+
+.lesson-info p {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+}
+
+
+/* ==================== LISTENING ==================== */
+.listening-accents {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.podcast-levels li,
+.podcast-topics li {
+    margin-bottom: 0.5rem;
+}
+
+.podcast-levels a,
+.podcast-topics a {
+    color: var(--color-primary);
+    font-size: 0.95rem;
+}
+
+
+/* ==================== QUIZ ==================== */
+fieldset {
+    border: none;
+    padding: 0;
+}
+
+.quiz-option {
+    display: flex;
+    gap: 0.5rem;
+    margin: 0.6rem 0;
+}
+
+
+/* ==================== SPEAKING ==================== */
+.speaking-activity+.speaking-activity {
+    margin-top: 2rem;
+}
+
+.activity-interface {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-strong);
+}
+
+
+/* ==================== WRITING ==================== */
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: rgba(0, 0, 0, 0.25);
+    color: var(--color-text);
+    resize: vertical;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+.timer-controls button {
+    background: none;
+    border: 1px solid var(--color-border);
+    color: var(--color-text);
+    padding: 0.4rem 0.8rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.timer-controls button:hover {
+    background: var(--color-primary-soft);
+}
+
+
+/* ==================== VOCABULARY ==================== */
+.vocabulary-categories {
+    display: grid;
+    gap: 3rem;
+}
+
+.vocab-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+}
+
+.vocab-word {
+    color: var(--color-primary);
+}
+
+
+/* ==================== FOOTER ==================== */
+.site-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 32px 20px;
+    text-align: center;
+    color: #aab1c2;
+}
+
+
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .site-header>* {
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .nav-menu {
+        justify-content: center;
+    }
+
+    .home-hero {
+        padding: 2.5rem 1.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .section {
+        margin-bottom: 3.5rem;
+    }
+}
+
+/* ==================== VOCABULARY (ENHANCED) ==================== */
+
+.vocab-filters {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.vocab-filter {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.vocab-filter.active,
+.vocab-filter:hover {
+    background: var(--color-primary-soft);
+    color: var(--color-text);
+}
+
+.vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.75rem;
+}
+
+.vocab-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.vocab-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.vocab-word {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.vocab-level {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.level-a1 {
+    background: #22c55e;
+    color: #062b17;
+}
+
+.level-a2 {
+    background: #4ade80;
+    color: #062b17;
+}
+
+.level-b1 {
+    background: #facc15;
+    color: #2a1f05;
+}
+
+.level-b2 {
+    background: #f97316;
+    color: #2a1205;
+}
+
+.level-c1 {
+    background: #ef4444;
+    color: #2a0606;
+}
+
+.vocab-definition {
+    margin: 0.75rem 0;
+    color: var(--color-text-muted);
+}
+
+.vocab-audio {
+    background: none;
+    border: none;
+    color: var(--color-primary);
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 0;
+}
+
+.vocab-extra {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--color-border);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: all var(--transition-base);
+}
+
+.vocab-card:hover .vocab-extra {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== CSS ONLY for the English Resources section ===== */
+/* Apply this to the section you already have: <section id="english-resources"> ... </section> */
+
+#english-resources {
+    --bg-0: #050816;
+    --bg-1: #070b1b;
+    --text: #eaf0ff;
+    --muted: #aeb8d6;
+    --line: rgba(255, 255, 255, .08);
+    --accent: #35d2ff;
+
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 42px 20px 70px;
+    color: var(--text);
+    line-height: 1.7;
+
+    /* section-only background (won't affect the rest of your site) */
+    background:
+        radial-gradient(1000px 600px at 20% -10%, rgba(53, 210, 255, .12), transparent 60%),
+        radial-gradient(900px 500px at 90% 10%, rgba(42, 168, 255, .10), transparent 55%),
+        linear-gradient(180deg, var(--bg-0), var(--bg-1));
+    border-radius: 18px;
+}
+
+/* Headline: "English Learning Resources" */
+#english-resources h2 {
+    font-size: 42px;
+    font-weight: 750;
+    margin: 0 0 12px;
+    line-height: 1.2;
+}
+
+/* Intro paragraph */
+#english-resources p {
+    margin: 0 0 22px;
+    color: var(--text);
+    font-size: 16px;
+}
+
+/* Section titles: "YouTube Channels", "Websites", etc. */
+#english-resources h3 {
+    margin: 34px 0 10px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Lists */
+#english-resources ul {
+    margin: 10px 0 22px;
+    padding: 0;
+    list-style: none;
+}
+
+#english-resources li {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+#english-resources li:last-child {
+    border-bottom: none;
+}
+
+/* Resource title */
+#english-resources li strong {
+    display: block;
+    font-size: 18px;
+    font-weight: 750;
+    margin-bottom: 6px;
+    color: var(--text);
+}
+
+/* Links */
+#english-resources a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+#english-resources a:hover {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: rgba(53, 210, 255, .6);
+}
+
+/* “Visit Channel / Visit Website” as button-like links */
+#english-resources li a[target="_blank"] {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border: 1px solid rgba(53, 210, 255, .35);
+    border-radius: 12px;
+    background: rgba(53, 210, 255, .06);
+    text-decoration: none !important;
+    transition: .2s ease;
+}
+
+#english-resources li a[target="_blank"]:hover {
+    background: rgba(53, 210, 255, .12);
+    border-color: rgba(53, 210, 255, .6);
+    transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+    #english-resources {
+        padding: 30px 16px 50px;
+    }
+
+    #english-resources h2 {
+        font-size: 32px;
+    }
+
+    #english-resources h3 {
+        font-size: 20px;
+    }
+
+    #english-resources li strong {
+        font-size: 16px;
+    }
+}
